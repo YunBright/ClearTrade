@@ -1,0 +1,33 @@
+.doc-list-page {
+  background: #fff;
+  padding: 16px;
+  border-radius: 4px;
+}
+.doc-list-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.doc-list-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+.doc-list-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.doc-list-tabs button.active {
+  background: #1890ff;
+  color: #fff;
+  border-color: #1890ff;
+}
+.doc-list-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}

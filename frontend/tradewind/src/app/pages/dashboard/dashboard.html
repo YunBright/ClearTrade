@@ -1,0 +1,67 @@
+<div class="dashboard">
+  <h1 class="dashboard-title">
+    欢迎回来，{{ user()?.name ?? '用户' }}
+  </h1>
+  <p class="dashboard-subtitle">ClearTrade 进销存 ERP · 速达3000 现代化版</p>
+
+  <div nz-row [nzGutter]="[16, 16]" class="dashboard-kpis">
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic
+          [nzValue]="(summary()?.today_sales ?? 0) | number: '1.2-2'"
+          nzTitle="今日销售"
+          nzPrefix="¥"
+        >
+        </nz-statistic>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic
+          [nzValue]="(summary()?.today_purchases ?? 0) | number: '1.2-2'"
+          nzTitle="今日采购"
+          nzPrefix="¥"
+        ></nz-statistic>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic
+          [nzValue]="(summary()?.total_ar ?? 0) | number: '1.2-2'"
+          nzTitle="总应收账款"
+          nzPrefix="¥"
+          [nzValueStyle]="{ color: '#cf1322' }"
+        ></nz-statistic>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic
+          [nzValue]="(summary()?.total_ap ?? 0) | number: '1.2-2'"
+          nzTitle="总应付账款"
+          nzPrefix="¥"
+          [nzValueStyle]="{ color: '#d48806' }"
+        ></nz-statistic>
+      </nz-card>
+    </div>
+  </div>
+
+  <div nz-row [nzGutter]="[16, 16]" class="dashboard-extras">
+    <div nz-col [nzXs]="24" [nzSm]="12">
+      <nz-card nzTitle="库存预警">
+        <p class="dashboard-num">
+          <span class="dashboard-num-value">{{ summary()?.low_stock_products ?? 0 }}</span>
+          <span class="dashboard-num-unit">个商品设置了最低库存</span>
+        </p>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12">
+      <nz-card nzTitle="未完成单据">
+        <p class="dashboard-num">
+          <span class="dashboard-num-value">{{ summary()?.open_docs ?? 0 }}</span>
+          <span class="dashboard-num-unit">张草稿/未过账单据</span>
+        </p>
+      </nz-card>
+    </div>
+  </div>
+</div>

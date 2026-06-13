@@ -1,32 +1,58 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
+# --- Go ---
 *.exe
 *.exe~
 *.dll
 *.so
 *.dylib
-
-# Test binary, built with `go test -c`
 *.test
-
-# Code coverage profiles and other test artifacts
 *.out
 coverage.*
 *.coverprofile
 profile.cov
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
-
-# Go workspace file
+# Go workspace
 go.work
 go.work.sum
 
-# env file
-.env
+# Backend build output (devctl compiles here)
+backend/bin/
 
-# Editor/IDE
-# .idea/
-# .vscode/
+# --- devctl (Go orchestrator) ---
+tools/devctl/bin/
+
+# --- Frontend (Angular) ---
+frontend/tradewind/node_modules/
+frontend/tradewind/dist/
+frontend/tradewind/.angular/
+frontend/tradewind/coverage/
+frontend/tradewind/.vscode/
+frontend/tradewind/.idea/
+# devctl-generated local proxy config (host backend, not docker backend)
+frontend/tradewind/proxy.conf.local.json
+
+# --- Editors / IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Env / Secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- Logs ---
+*.log
+logs/
+
+# --- devctl runtime state ---
+.devctl/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Docker ---
+data/
+pgdata/

@@ -1,0 +1,97 @@
+<div class="doc-list-page">
+  <div class="doc-list-header">
+    <h1>业务单据</h1>
+    <button nz-button nzType="primary" nz-dropdown [nzDropdownMenu]="newMenu">
+      <span nz-icon nzType="plus"></span>
+      新建单据
+      <span nz-icon nzType="caret-down"></span>
+    </button>
+    <nz-dropdown-menu #newMenu="nzDropdownMenu">
+      <ul nz-menu>
+        <li nz-menu-item (click)="newDoc('PO')">采购收货 (PO)</li>
+        <li nz-menu-item (click)="newDoc('CS')">现款销售 (CS)</li>
+        <li nz-menu-item (click)="newDoc('SO')">销货开单 (SO)</li>
+        <li nz-menu-item (click)="newDoc('CT')">采购退货 (CT)</li>
+        <li nz-menu-item (click)="newDoc('ST')">销货退货 (ST)</li>
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+
+  <div class="doc-list-tabs">
+    @for (opt of typeOptions; track opt.value) {
+      <button
+        nz-button
+        nzType="default"
+        [class.active]="docType() === opt.value"
+        (click)="onTabChange(opt.value)"
+      >
+        {{ opt.label }}
+      </button>
+    }
+  </div>
+
+  <div class="doc-list-search">
+    <input
+      nz-input
+      placeholder="搜索单号或对方单位"
+      [ngModel]="keyword()"
+      (ngModelChange)="keyword.set($event)"
+      (keyup.enter)="onSearch()"
+      style="width: 240px"
+    />
+    <nz-range-picker
+      [(ngModel)]="dateRangeModel"
+      (ngModelChange)="onDateRangeChange($event)"
+    ></nz-range-picker>
+    <button nz-button nzType="primary" (click)="onSearch()">
+      <span nz-icon nzType="search"></span>
+      搜索
+    </button>
+  </div>
+
+  <nz-table
+    [nzData]="items()"
+    [nzLoading]="loading()"
+    [nzTotal]="total()"
+    [nzPageIndex]="page()"
+    [nzPageSize]="size()"
+    nzShowSizeChanger
+    (nzPageIndexChange)="onPageChange($event, size())"
+    (nzPageSizeChange)="onPageChange(page(), $event)"
+  >
+    <thead>
+      <tr>
+        <th style="width: 80px">类型</th>
+        <th style="width: 180px">单号</th>
+        <th style="width: 120px">业务日期</th>
+        <th>对方单位</th>
+        <th style="width: 100px">数量</th>
+        <th style="width: 140px">价税合计</th>
+        <th style="width: 100px">状态</th>
+        <th style="width: 140px">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of items(); track row.id) {
+        <tr>
+          <td>{{ typeLabel(row.doc_type) }}</td>
+          <td><a (click)="view(row)">{{ row.doc_no }}</a></td>
+          <td>{{ row.biz_date | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ row.party_name }}</td>
+          <td>{{ row.total_qty }}</td>
+          <td>¥ {{ row.final_amount }}</td>
+          <td>
+            <nz-tag [nzColor]="statusInfo(row.status).color">{{ statusInfo(row.status).label }}</nz-tag>
+          </td>
+          <td>
+            <a (click)="view(row)">查看</a>
+            @if (row.status === 'DRAFT' || row.status === 'SAVED') {
+              <nz-divider nzType="vertical"></nz-divider>
+              <a (click)="void_(row)">作废</a>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</div>

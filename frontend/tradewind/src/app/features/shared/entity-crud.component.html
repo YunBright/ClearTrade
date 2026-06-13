@@ -1,0 +1,134 @@
+<div class="entity-page">
+  <div class="entity-page-header">
+    <h1 class="entity-page-title">{{ config.title }}</h1>
+    <button nz-button nzType="primary" (click)="openCreate()">
+      <span nz-icon nzType="plus"></span>
+      新建
+    </button>
+  </div>
+
+  <div class="entity-page-search">
+    <input
+      nz-input
+      placeholder="搜索编码或名称"
+      [ngModel]="keyword()"
+      (ngModelChange)="keyword.set($event)"
+      (keyup.enter)="onSearch()"
+      style="width: 280px"
+    />
+    <button nz-button nzType="primary" (click)="onSearch()">
+      <span nz-icon nzType="search"></span>
+      搜索
+    </button>
+  </div>
+
+  <nz-table
+    [nzData]="items()"
+    [nzLoading]="loading()"
+    [nzTotal]="total()"
+    [nzPageIndex]="page()"
+    [nzPageSize]="size()"
+    nzShowSizeChanger
+    nzShowPagination
+    (nzPageIndexChange)="onPageChange($event, size())"
+    (nzPageSizeChange)="onPageChange(page(), $event)"
+  >
+    <thead>
+      <tr>
+        @for (col of showColumns(); track col.key) {
+          <th [style.width]="col.width ?? null">{{ col.label }}</th>
+        }
+        <th [style.width]="extraRowActions ? '220px' : '160px'">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of items(); track row['id']) {
+        <tr>
+          @for (col of showColumns(); track col.key) {
+            <td>
+              @if (col.type === 'boolean') {
+                @if (getValue(row, col.key)) {
+                  <nz-tag nzColor="green">是</nz-tag>
+                } @else {
+                  <nz-tag>否</nz-tag>
+                }
+              } @else if (col.type === 'tag') {
+                <nz-tag [nzColor]="tagColor(col, row)">
+                  {{ getValue(row, col.key) }}
+                </nz-tag>
+              } @else if (col.type === 'date') {
+                {{ getValue(row, col.key) | date: 'yyyy-MM-dd' }}
+              } @else {
+                {{ getValue(row, col.key) }}
+              }
+            </td>
+          }
+          <td>
+            <a (click)="openEdit(row)">编辑</a>
+            <nz-divider nzType="vertical"></nz-divider>
+            <a nz-popconfirm nzPopconfirmTitle="确认删除?" (nzOnConfirm)="remove(row)">删除</a>
+            @if (extraRowActions) {
+              @for (act of extraRowActions(row); track act.label) {
+                <nz-divider nzType="vertical"></nz-divider>
+                <a (click)="act.onClick()">{{ act.label }}</a>
+              }
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</div>
+
+<nz-modal
+  [nzVisible]="modalOpen()"
+  [nzTitle]="editing() ? '编辑' : '新建'"
+  (nzOnCancel)="closeModal()"
+  [nzFooter]="null"
+  nzWidth="640px"
+>
+  <ng-container *nzModalContent>
+    <form nz-form [formGroup]="form.get('dyn')!" (ngSubmit)="save()">
+      @for (f of showFormFields(); track f.key) {
+        <nz-form-item>
+          <nz-form-label [nzRequired]="!!f.required" [nzSpan]="6">{{ f.label }}</nz-form-label>
+          <nz-form-control [nzSpan]="18">
+            @switch (f.type) {
+              @case ('text') {
+                <input nz-input [formControlName]="f.key" />
+              }
+              @case ('number') {
+                <nz-input-number [formControlName]="f.key" style="width: 100%"></nz-input-number>
+              }
+              @case ('switch') {
+                <nz-switch [formControlName]="f.key"></nz-switch>
+              }
+              @case ('select') {
+                <nz-select [formControlName]="f.key" [nzOptions]="f.options ?? []"></nz-select>
+              }
+              @case ('select-remote') {
+                <nz-select
+                  [formControlName]="f.key"
+                  [nzOptions]="remoteSelectOptions(f.key)"
+                  nzShowSearch
+                  nzAllowClear
+                  [nzPlaceHolder]="'请选择' + f.label"
+                ></nz-select>
+              }
+              @case ('date') {
+                <nz-date-picker [formControlName]="f.key" style="width: 100%"></nz-date-picker>
+              }
+              @case ('textarea') {
+                <textarea nz-input [formControlName]="f.key" rows="3"></textarea>
+              }
+            }
+          </nz-form-control>
+        </nz-form-item>
+      }
+      <div class="form-actions">
+        <button nz-button type="button" (click)="closeModal()">取消</button>
+        <button nz-button nzType="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </ng-container>
+</nz-modal>

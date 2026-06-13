@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:Path = \"E:\\\\Docker\\\\resources\\\\bin;$env:Path\"; Get-NetTCPConnection -LocalPort 5432,6379,8080,4200 -State Listen -ErrorAction SilentlyContinue | Format-Table LocalPort, OwningProcess, @{n='Process';e={\\(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue\\).ProcessName}} -AutoSize)",
+      "PowerShell(Copy-Item \"f:\\\\go\\\\src\\\\github.com\\\\YunBright\\\\ClearTrade\\\\.env.example\" \"f:\\\\go\\\\src\\\\github.com\\\\YunBright\\\\ClearTrade\\\\.env\")",
+      "PowerShell($env:Path = \"E:\\\\Docker\\\\resources\\\\bin;$env:Path\"; Set-Location \"f:\\\\go\\\\src\\\\github.com\\\\YunBright\\\\ClearTrade\"; docker compose up -d postgres redis 2>&1)",
+      "PowerShell($env:Path = \"E:\\\\Docker\\\\resources\\\\bin;$env:Path\"; Set-Location \"f:\\\\go\\\\src\\\\github.com\\\\YunBright\\\\ClearTrade\"; docker compose up -d postgres redis 2>&1 | Select-Object -Last 20)",
+      "PowerShell($env:Path = \"E:\\\\Docker\\\\resources\\\\bin;$env:Path\"; Set-Location \"f:\\\\go\\\\src\\\\github.com\\\\YunBright\\\\ClearTrade\"; docker ps --filter \"name=cleartrade\" --format \"table {{.Names}}\\\\t{{.Status}}\\\\t{{.Ports}}\"; \"---\"; docker compose ps 2>&1)",
+      "PowerShell($env:Path = \"E:\\\\Docker\\\\resources\\\\bin;$env:Path\"; Set-Location \"f:\\\\go\\\\src\\\\github.com\\\\YunBright\\\\ClearTrade\"; docker compose up -d --build backend 2>&1 | Select-Object -Last 30)",
+      "mcp__MiniMax__web_search"
+    ]
+  }
+}

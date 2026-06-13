@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* 让 nz-select 内部触发器占满 host 宽度，
+   避免 ant-select-selection-search 因父容器窄而收缩、看不到输入的字符 */
+:host ::ng-deep .ant-select {
+  width: 100%;
+}
+:host ::ng-deep .ant-select-selector {
+  width: 100%;
+}
+:host ::ng-deep .ant-select-selection-search-input {
+  min-width: 80px;
+}

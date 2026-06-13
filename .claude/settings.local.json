@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(claude mcp *)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "angular-cli"
+  ],
+  "enableAllProjectMcpServers": true
+}

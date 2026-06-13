@@ -1,0 +1,26 @@
+-- 000001_init_schema.down.sql
+DROP TABLE IF EXISTS sys_audit_log         CASCADE;
+DROP TABLE IF EXISTS sys_option            CASCADE;
+DROP TABLE IF EXISTS sys_number_rule       CASCADE;
+DROP TABLE IF EXISTS sys_account           CASCADE;
+DROP TABLE IF EXISTS sys_period            CASCADE;
+DROP TABLE IF EXISTS ap_ledger             CASCADE;
+DROP TABLE IF EXISTS ar_ledger             CASCADE;
+DROP TABLE IF EXISTS payment               CASCADE;
+DROP TABLE IF EXISTS receipt               CASCADE;
+DROP TABLE IF EXISTS doc_line              CASCADE;
+DROP TABLE IF EXISTS doc_header            CASCADE;
+DROP TABLE IF EXISTS stock_movement        CASCADE;
+DROP TABLE IF EXISTS stock_balance         CASCADE;
+DROP TABLE IF EXISTS supplier              CASCADE;
+DROP TABLE IF EXISTS customer              CASCADE;
+DROP TABLE IF EXISTS product_unit          CASCADE;
+DROP TABLE IF EXISTS product               CASCADE;
+DROP TABLE IF EXISTS warehouse             CASCADE;
+DROP TABLE IF EXISTS unit                  CASCADE;
+DROP TABLE IF EXISTS product_category      CASCADE;
+DROP TABLE IF EXISTS region                CASCADE;
+DROP TABLE IF EXISTS sys_user              CASCADE;
+DROP TABLE IF EXISTS employee              CASCADE;
+DROP TABLE IF EXISTS department            CASCADE;
+DROP TABLE IF EXISTS branch                CASCADE;

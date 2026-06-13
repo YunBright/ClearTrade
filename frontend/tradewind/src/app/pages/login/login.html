@@ -1,0 +1,212 @@
+<main
+  class="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4 sm:p-6"
+>
+  <section
+    class="w-full max-w-md rounded-2xl bg-white/95 backdrop-blur shadow-2xl ring-1 ring-slate-200 p-8 sm:p-10"
+    aria-labelledby="login-heading"
+  >
+    <header class="mb-8 text-center">
+      <div
+        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg"
+        aria-hidden="true"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-6 w-6"
+        >
+          <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      </div>
+      <h1 id="login-heading" class="text-2xl font-semibold text-slate-900">
+        登录 ClearTrade
+      </h1>
+      <p class="mt-2 text-sm text-slate-500">欢迎回来,请输入您的账户信息</p>
+    </header>
+
+    @if (errorMessage(); as msg) {
+      <div
+        role="alert"
+        class="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="mt-0.5 h-4 w-4 flex-shrink-0"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span>{{ msg }}</span>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
+      <div>
+        <label for="username" class="mb-1.5 block text-sm font-medium text-slate-700">
+          用户名
+        </label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          spellcheck="false"
+          aria-required="true"
+          [attr.aria-invalid]="form.controls.username.invalid && form.controls.username.touched"
+          [attr.aria-describedby]="form.controls.username.invalid && form.controls.username.touched ? 'username-error' : null"
+          class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 disabled:cursor-not-allowed disabled:bg-slate-50"
+          [class.border-red-400]="form.controls.username.invalid && form.controls.username.touched"
+          placeholder="请输入用户名"
+        />
+        @if (form.controls.username.invalid && form.controls.username.touched) {
+          <p id="username-error" class="mt-1.5 text-xs text-red-600">
+            @if (form.controls.username.hasError('required')) {
+              请输入用户名
+            } @else if (form.controls.username.hasError('minlength')) {
+              用户名至少 3 个字符
+            }
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">
+          密码
+        </label>
+        <div class="relative">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password"
+            aria-required="true"
+            [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched"
+            [attr.aria-describedby]="form.controls.password.invalid && form.controls.password.touched ? 'password-error' : null"
+            class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 pr-10 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 disabled:cursor-not-allowed disabled:bg-slate-50"
+            [class.border-red-400]="form.controls.password.invalid && form.controls.password.touched"
+            placeholder="请输入密码"
+          />
+          <button
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword() ? '隐藏密码' : '显示密码'"
+            [attr.aria-pressed]="showPassword()"
+            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded-r-lg"
+          >
+            @if (showPassword()) {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            } @else {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            }
+          </button>
+        </div>
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <p id="password-error" class="mt-1.5 text-xs text-red-600">
+            @if (form.controls.password.hasError('required')) {
+              请输入密码
+            } @else if (form.controls.password.hasError('minlength')) {
+              密码至少 6 个字符
+            }
+          </p>
+        }
+      </div>
+
+      <div class="flex items-center justify-between">
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700 select-none cursor-pointer">
+          <input
+            type="checkbox"
+            formControlName="remember"
+            class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-500/30"
+          />
+          <span>记住我</span>
+        </label>
+        <a
+          routerLink="/forgot-password"
+          class="text-sm font-medium text-indigo-600 hover:text-indigo-500 focus:outline-none focus-visible:underline"
+        >
+          忘记密码?
+        </a>
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="submitting()"
+        class="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:from-indigo-500 hover:to-purple-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        @if (submitting()) {
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-4 w-4 animate-spin"
+            aria-hidden="true"
+          >
+            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+          </svg>
+          <span>登录中…</span>
+        } @else {
+          <span>登录</span>
+        }
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-slate-500">
+      还没有账户?
+      <a
+        routerLink="/register"
+        class="font-medium text-indigo-600 hover:text-indigo-500 focus:outline-none focus-visible:underline"
+      >
+        立即注册
+      </a>
+    </p>
+
+    <p class="mt-4 text-center text-xs text-slate-400">
+      测试账号: <span class="font-mono">admin / admin123</span>
+    </p>
+  </section>
+</main>

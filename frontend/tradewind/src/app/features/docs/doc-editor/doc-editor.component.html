@@ -1,0 +1,200 @@
+<div class="doc-editor">
+  <nz-page-header
+    [nzTitle]="titleMap[docType()] ?? '单据'"
+    [nzSubtitle]="docNo() || '新单据'"
+  >
+    <nz-page-header-tags>
+      <nz-tag nzColor="blue" *ngIf="status() === 'DRAFT'">草稿</nz-tag>
+      <nz-tag nzColor="green" *ngIf="status() === 'POSTED'">已过账</nz-tag>
+      <nz-tag nzColor="red" *ngIf="status() === 'VOID'">已作废</nz-tag>
+    </nz-page-header-tags>
+    <nz-page-header-extra>
+      <button nz-button (click)="cancel()">返回</button>
+      <button nz-button nzType="primary" (click)="save(true)" [disabled]="status() === 'POSTED'">
+        <span nz-icon nzType="save"></span>
+        保存并过账
+      </button>
+    </nz-page-header-extra>
+  </nz-page-header>
+
+  <div class="doc-editor-body">
+    <nz-card nzTitle="单据头" class="doc-editor-card">
+      <form nz-form [formGroup]="headerForm" nzLayout="inline">
+        <nz-form-item>
+          <nz-form-label>业务日期</nz-form-label>
+          <nz-form-control>
+            <nz-date-picker formControlName="biz_date"></nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label>仓库</nz-form-label>
+          <nz-form-control>
+            <app-remote-search-select
+              formControlName="warehouse_id"
+              [options]="warehouses()"
+              placeholder="请选择仓库"
+              [enablePinyin]="false"
+              width="200px"
+            ></app-remote-search-select>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label>{{ partyType() === 'CUSTOMER' ? '客户' : '供应商' }}</nz-form-label>
+          <nz-form-control>
+            <app-remote-search-select
+              formControlName="party_id"
+              [options]="partyType() === 'CUSTOMER' ? customers() : suppliers()"
+              [placeholder]="partyType() === 'CUSTOMER' ? '请选择客户' : '请选择供应商'"
+              [enablePinyin]="true"
+              width="240px"
+            ></app-remote-search-select>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label>整单折扣(%)</nz-form-label>
+          <nz-form-control>
+            <nz-input-number
+              formControlName="doc_discount"
+              [nzMin]="0"
+              [nzMax]="100"
+              (ngModelChange)="onDiscountChange()"
+            ></nz-input-number>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label>发票类型</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="invoice_type" style="width: 100px" />
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label>付款方式</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="payment_method"
+              [nzOptions]="[
+                { label: '现金', value: '现金' },
+                { label: '赊帐', value: '赊帐' },
+                { label: '银行', value: '银行' },
+              ]"
+              style="width: 120px"
+            ></nz-select>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label>摘要</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="summary" style="width: 240px" />
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </nz-card>
+
+    <nz-card nzTitle="明细行" class="doc-editor-card">
+      <ng-container *ngTemplateOutlet="linesTpl"></ng-container>
+      <button nz-button nzType="dashed" (click)="addLine()" style="margin-top: 12px">
+        <span nz-icon nzType="plus"></span>
+        添加明细
+      </button>
+    </nz-card>
+
+    <nz-card class="doc-editor-card">
+      <div class="doc-editor-summary">
+        <span>总数量：<b>{{ totalQty() }}</b></span>
+        <span>总金额：<b>¥ {{ totalAmount() | number: '1.2-2' }}</b></span>
+        <span>总税额：<b>¥ {{ totalTax() | number: '1.2-2' }}</b></span>
+        <span>价税合计：<b class="doc-editor-final">¥ {{ finalAmount() | number: '1.2-2' }}</b></span>
+      </div>
+    </nz-card>
+  </div>
+</div>
+
+<ng-template #linesTpl>
+  <nz-table [nzData]="linesArray.controls" [nzShowPagination]="false" nzSize="small">
+    <thead>
+      <tr>
+        <th style="width: 40px">#</th>
+        <th style="width: 280px">商品</th>
+        <th style="width: 100px">单位</th>
+        <th style="width: 100px">数量</th>
+        <th style="width: 120px">原始单价</th>
+        <th style="width: 100px">折扣率(%)</th>
+        <th style="width: 120px">单价</th>
+        <th style="width: 120px">金额</th>
+        <th style="width: 80px">赠品</th>
+        <th style="width: 140px">批号</th>
+        <th>备注</th>
+        <th style="width: 60px">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (ctrl of linesArray.controls; track ctrl; let i = $index) {
+        <tr [formGroup]="ctrl">
+          <td>{{ i + 1 }}</td>
+          <td>
+            <app-remote-search-select
+              formControlName="product_id"
+              [options]="products()"
+              placeholder="请选择商品"
+              [enablePinyin]="true"
+              [formatter]="formatProduct"
+              [dropdownMinWidth]="'320px'"
+              width="100%"
+              (valueChange)="onProductChange(i)"
+            ></app-remote-search-select>
+          </td>
+          <td>
+            <nz-select
+              formControlName="unit_id"
+              [nzOptions]="lineUnitOptions(i)"
+              style="width: 100%"
+              (ngModelChange)="onLineUnitChange(i)"
+            ></nz-select>
+          </td>
+          <td>
+            <nz-input-number
+              formControlName="quantity"
+              [nzMin]="0"
+              style="width: 100%"
+              (ngModelChange)="onLineChange(i)"
+            ></nz-input-number>
+          </td>
+          <td>
+            <nz-input-number
+              formControlName="original_price"
+              [nzMin]="0"
+              [nzPrecision]="4"
+              style="width: 100%"
+              (ngModelChange)="onLineChange(i)"
+            ></nz-input-number>
+          </td>
+          <td>
+            <nz-input-number
+              formControlName="discount_rate"
+              [nzMin]="0"
+              [nzMax]="100"
+              style="width: 100%"
+              (ngModelChange)="onLineChange(i)"
+            ></nz-input-number>
+          </td>
+          <td>{{ lineUnitPrice(i) }}</td>
+          <td>¥ {{ lineAmount(i) | number: '1.2-2' }}</td>
+          <td>
+            <nz-switch formControlName="is_gift" (ngModelChange)="onLineChange(i)"></nz-switch>
+          </td>
+          <td>
+            <input nz-input formControlName="batch_no" />
+          </td>
+          <td>
+            <input nz-input formControlName="remark" />
+          </td>
+          <td>
+            <button nz-button nzType="text" nzDanger (click)="removeLine(i)">
+              <span nz-icon nzType="delete"></span>
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</ng-template>

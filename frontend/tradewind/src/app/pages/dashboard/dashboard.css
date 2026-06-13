@@ -1,0 +1,32 @@
+.dashboard {
+  padding: 0;
+}
+.dashboard-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.dashboard-subtitle {
+  color: rgba(0, 0, 0, 0.45);
+  margin: 0 0 24px;
+}
+.dashboard-kpis {
+  margin-bottom: 16px;
+}
+.dashboard-extras {
+  margin-bottom: 16px;
+}
+.dashboard-num {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.dashboard-num-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1890ff;
+}
+.dashboard-num-unit {
+  color: rgba(0, 0, 0, 0.45);
+}

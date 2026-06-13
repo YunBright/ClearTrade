@@ -1,0 +1,23 @@
+.doc-editor {
+  background: #fff;
+  padding: 0 16px 16px;
+  border-radius: 4px;
+}
+.doc-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.doc-editor-card {
+  width: 100%;
+}
+.doc-editor-summary {
+  display: flex;
+  gap: 32px;
+  justify-content: flex-end;
+  font-size: 14px;
+}
+.doc-editor-final {
+  font-size: 20px;
+  color: #1890ff;
+}

@@ -1,0 +1,27 @@
+.entity-page {
+  background: #fff;
+  padding: 16px;
+  border-radius: 4px;
+}
+.entity-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.entity-page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+.entity-page-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}

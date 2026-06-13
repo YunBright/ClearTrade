@@ -1,0 +1,7 @@
+/* Component-level styles. Tailwind utility classes handle most layout,
+   so this file is intentionally minimal. Add bespoke styles here. */
+
+:host {
+  display: block;
+  min-height: 100dvh;
+}

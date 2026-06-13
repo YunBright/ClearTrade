@@ -1,0 +1,43 @@
+<nz-layout class="app-shell">
+  <nz-sider class="app-sider" nzWidth="240" nzCollapsedWidth="64" [(nzCollapsed)]="collapsed">
+    <div class="app-logo">
+      <span nz-icon nzType="appstore" nzTheme="outline"></span>
+      @if (!collapsed()) {
+        <span class="app-logo-text">ClearTrade</span>
+      }
+    </div>
+    <ul nz-menu nzTheme="dark" nzMode="inline">
+      @for (g of groups(); track g.key) {
+        @if (g.items.length > 0) {
+          <li nz-menu-group [nzTitle]="collapsed() ? '' : g.title">
+            @for (it of g.items; track it.path) {
+              <li nz-menu-item [routerLink]="it.path" routerLinkActive>
+                <span nz-icon [nzType]="it.icon" nzTheme="outline"></span>
+                <span>{{ it.label }}</span>
+              </li>
+            }
+          </li>
+        }
+      }
+    </ul>
+  </nz-sider>
+
+  <nz-layout>
+    <nz-header class="app-header">
+      <button nz-button nzType="text" class="app-collapse-btn" (click)="toggle()">
+        <span nz-icon [nzType]="collapsed() ? 'menu-unfold' : 'menu-fold'" nzTheme="outline"></span>
+      </button>
+      <div class="app-header-spacer"></div>
+      <button nz-button nzType="text" class="app-user-btn" (click)="logout()">
+        <nz-avatar nzIcon="user" nzSize="small"></nz-avatar>
+        <span class="app-user-name">{{ user()?.name ?? '账户' }} · 退出</span>
+      </button>
+    </nz-header>
+
+    <nz-content class="app-content">
+      <nz-spin [nzSpinning]="loading.isLoading()">
+        <router-outlet />
+      </nz-spin>
+    </nz-content>
+  </nz-layout>
+</nz-layout>

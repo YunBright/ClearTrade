@@ -1,0 +1,60 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-sider {
+  background: #001529;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  background: #002140;
+  overflow: hidden;
+}
+
+.app-logo-text {
+  white-space: nowrap;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.app-collapse-btn {
+  font-size: 18px;
+  width: 40px;
+  height: 40px;
+}
+
+.app-header-spacer {
+  flex: 1;
+}
+
+.app-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.app-user-name {
+  font-size: 14px;
+}
+
+.app-content {
+  padding: 16px;
+  background: #f5f5f5;
+  min-height: calc(100vh - 64px);
+}

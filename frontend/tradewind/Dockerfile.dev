@@ -1,0 +1,18 @@
+# 前端开发环境镜像（dev server + 热重载）
+# 不用多阶段构建，保留 node + devDependencies
+
+FROM node:24-alpine
+
+# 国内加速
+RUN npm config set registry https://registry.npmmirror.com
+
+WORKDIR /app
+
+# Angular CLI
+RUN npm install -g @angular/cli@22
+
+EXPOSE 4200
+
+# docker compose 中以 command 覆盖：
+#   npm install && npx ng serve --host 0.0.0.0 --port 4200 --poll 1000
+CMD ["sh", "-c", "npm install --no-audit --no-fund && npx ng serve --host 0.0.0.0 --port 4200 --poll 1000"]

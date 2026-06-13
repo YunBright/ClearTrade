@@ -1,0 +1,106 @@
+# docker compose 版本 >= 1.29 (V2)
+# 用法：
+#   1. cp .env.example .env        # 修改默认值
+#   2. docker compose up -d        # 启动所有服务
+#   3. 打开 http://localhost:4200  # 前端
+#   4. 打开 http://localhost:8080/api/v1/healthz  # 后端
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cleartrade-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cleartrade}
+      POSTGRES_USER: ${DB_USER:-cleartrade}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cleartrade}
+      TZ: Asia/Shanghai
+    ports:
+      - "15432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cleartrade} -d ${DB_NAME:-cleartrade}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - cleartrade
+
+  redis:
+    image: redis:7-alpine
+    container_name: cleartrade-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "no"]
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - cleartrade
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cleartrade-backend
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      SERVER_ADDR: ${SERVER_ADDR:-:8080}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-cleartrade}
+      DB_USER: ${DB_USER:-cleartrade}
+      DB_PASSWORD: ${DB_PASSWORD:-cleartrade}
+      DB_SSLMODE: ${DB_SSLMODE:-disable}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: ${REDIS_DB:-0}
+      JWT_SECRET: ${JWT_SECRET:-please-change-me-in-production-this-is-only-for-dev}
+      JWT_TTL_HOURS: ${JWT_TTL_HOURS:-24}
+      JWT_ISSUER: ${JWT_ISSUER:-cleartrade}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_ENCODING: ${LOG_ENCODING:-json}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:4200}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "18080:8080"
+    networks:
+      - cleartrade
+    # 镜像内已包含 migrations/ 目录；启动时由 main.go 调 golang-migrate 自动 up
+    command: ["/app/api"]
+
+  frontend:
+    image: node:24-alpine
+    container_name: cleartrade-frontend
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./frontend/tradewind:/app
+      - frontend_node_modules:/app/node_modules
+    environment:
+      NG_CLI_ANALYTICS: "false"
+    command: sh -c "npm install --no-audit --no-fund --legacy-peer-deps && npx ng serve --host 0.0.0.0 --port 4200 --poll 1000 --proxy-config proxy.conf.json"
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
+    networks:
+      - cleartrade
+
+networks:
+  cleartrade:
+    name: cleartrade
+    driver: bridge
+
+volumes:
+  pgdata:
+  frontend_node_modules:

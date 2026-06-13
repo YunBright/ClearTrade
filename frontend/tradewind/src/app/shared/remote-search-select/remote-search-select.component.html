@@ -1,0 +1,14 @@
+<nz-select
+  [nzOptions]="nzOptions"
+  [nzDisabled]="disabled"
+  [nzShowSearch]="true"
+  [nzServerSearch]="true"
+  [nzAllowClear]="allowClear"
+  [nzPlaceHolder]="placeholder"
+  [ngModel]="innerValue"
+  [nzDropdownMatchSelectWidth]="dropdownMatchSelectWidth"
+  [nzDropdownStyle]="dropdownStyle()"
+  [style.width]="width"
+  (nzOnSearch)="onSearch($event)"
+  (ngModelChange)="onPick($event)"
+></nz-select>
