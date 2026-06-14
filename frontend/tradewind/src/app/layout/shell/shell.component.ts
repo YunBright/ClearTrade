@@ -52,10 +52,10 @@ export class ShellComponent {
 
     { path: '/docs', label: '业务单据', icon: 'file-text', group: 'docs' },
     { path: '/docs/new/PO', label: '采购收货', icon: 'download', group: 'docs' },
-    { path: '/docs/new/SO', label: '销货开单', icon: 'shopping-cart', group: 'docs' },
+    { path: '/docs/new/SO', label: '销售开单', icon: 'shopping-cart', group: 'docs' },
     { path: '/docs/new/CS', label: '现款销售', icon: 'dollar', group: 'docs' },
     { path: '/docs/new/CT', label: '采购退货', icon: 'rollback', group: 'docs' },
-    { path: '/docs/new/ST', label: '销货退货', icon: 'retweet', group: 'docs' },
+    { path: '/docs/new/ST', label: '销售退货', icon: 'retweet', group: 'docs' },
 
     { path: '/payment/receipts', label: '收款单', icon: 'red-envelope', group: 'finance' },
     { path: '/payment/payments', label: '付款单', icon: 'bank', group: 'finance' },

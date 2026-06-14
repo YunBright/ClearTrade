@@ -2,12 +2,14 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Input,
   OnInit,
   computed,
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzPageHeaderModule } from 'ng-zorro-antd/page-header';
@@ -100,6 +102,7 @@ export class DocEditorComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly message = inject(NzMessageService);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly docType = signal<string>('');
   protected readonly docNo = signal<string>('');
@@ -140,8 +143,8 @@ export class DocEditorComponent implements OnInit {
   protected readonly linesArray: FormArray = this.fb.array([]);
 
   protected readonly titleMap: Record<string, string> = {
-    PO: '采购收货单', CS: '现款销售单', SO: '销货开单',
-    CT: '采购退货单', ST: '销货退货单',
+    PO: '采购收货单', CS: '现款销售单', SO: '销售开单',
+    CT: '采购退货单', ST: '销售退货单',
   };
 
   protected readonly isReturn = computed(() => this.docType() === 'CT' || this.docType() === 'ST');
@@ -153,16 +156,45 @@ export class DocEditorComponent implements OnInit {
   protected readonly formatProduct = formatProductLabel;
 
   ngOnInit(): void {
-    // 路由参数兜底（@Input 也会从 withComponentInputBinding 注入）
-    const t = this.type ?? this.route.snapshot.paramMap.get('type') ?? '';
-    const id = this.id ?? this.route.snapshot.paramMap.get('id') ?? '';
-    this.docType.set(t);
-    if (id) {
-      this.loadDoc(Number(id));
-    } else {
-      this.addLine();
-    }
     this.fetchOptions();
+    // 订阅参数变化：同组件不同 :type 复用实例时,ngOnInit 只跑一次,
+    // 必须监听 paramMap 才能把 docType 同步到信号里、重置表单
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((p) => {
+      const t = p.get('type') ?? this.type ?? '';
+      const id = p.get('id') ?? this.id ?? '';
+      this.resetForm();
+      this.docType.set(t);
+      if (id) {
+        this.loadDoc(Number(id));
+      } else {
+        this.addLine();
+      }
+    });
+  }
+
+  /** 切单据类型/进入编辑前的清场,避免上一张单据的数据残留 */
+  private resetForm(): void {
+    this.docNo.set('');
+    this.status.set('DRAFT');
+    this.docDiscount.set(100);
+    this.headerForm.reset({
+      biz_date: new Date(),
+      party_id: null,
+      warehouse_id: null,
+      invoice_type: '收据',
+      doc_discount: 100,
+      contact_person: '',
+      phone: '',
+      payment_method: '现金',
+      payment_account: '',
+      summary: '',
+    });
+    this.linesArray.clear();
+    this.lineUnits.set({});
+    this.totalQty.set(0);
+    this.totalAmount.set(0);
+    this.totalTax.set(0);
+    this.finalAmount.set(0);
   }
 
   private fetchOptions(): void {

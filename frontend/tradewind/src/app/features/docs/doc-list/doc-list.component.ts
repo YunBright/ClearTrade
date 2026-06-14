@@ -18,8 +18,8 @@ const DOC_TYPE_LABELS: Record<string, string> = {
   '': '全部',
   PO: '采购收货',
   CT: '采购退货',
-  SO: '销货开单',
-  ST: '销货退货',
+  SO: '销售开单',
+  ST: '销售退货',
   CS: '现款销售',
 };
 
