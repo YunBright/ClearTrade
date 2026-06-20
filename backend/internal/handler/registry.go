@@ -24,6 +24,7 @@ type Registry struct {
 	Payment  *PaymentHandler
 	Ledger   *LedgerHandler
 	Report   *ReportHandler
+	PromptSet *PromptSetHandler
 }
 
 // New 构造 Registry（New 是被 main.go 间接调用的入口符号）
@@ -45,5 +46,6 @@ func New(svcs *service.Registry, jwt *auth.Manager) *Registry {
 		Payment:   NewPaymentHandler(svcs.Payment),
 		Ledger:    NewLedgerHandler(svcs.Receipt, svcs.Payment, svcs.Repos),
 		Report:    NewReportHandler(svcs.Report),
+		PromptSet: NewPromptSetHandler(svcs.PromptSet),
 	}
 }

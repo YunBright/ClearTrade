@@ -66,6 +66,8 @@ export class ShellComponent {
     { path: '/reports/sales-by-customer', label: '销售排行', icon: 'bar-chart', group: 'reports' },
     { path: '/reports/customer-statement', label: '客户对账', icon: 'solution', group: 'reports' },
     { path: '/reports/supplier-statement', label: '供应商对账', icon: 'file-text', group: 'reports' },
+
+    { path: '/tools/prompt-organizer', label: '商品图提示词组织器', icon: 'picture', group: 'tools' },
   ];
 
   protected readonly groups = computed(() => {
@@ -81,6 +83,7 @@ export class ShellComponent {
       { key: 'docs', title: '业务单据', items: map.get('docs') ?? [] },
       { key: 'finance', title: '收付往来', items: map.get('finance') ?? [] },
       { key: 'reports', title: '报表', items: map.get('reports') ?? [] },
+      { key: 'tools', title: '工具', items: map.get('tools') ?? [] },
     ];
   });
 

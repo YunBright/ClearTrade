@@ -136,6 +136,13 @@ export const routes: Routes = [
           import('./features/reports/supplier-statement.component').then((m) => m.SupplierStatementComponent),
         title: '供应商对账',
       },
+      // ===== 工具 =====
+      {
+        path: 'tools/prompt-organizer',
+        loadComponent: () =>
+          import('./features/tools/prompt-organizer/prompt-organizer.component').then((m) => m.PromptOrganizerComponent),
+        title: '商品图提示词组织器 · ClearTrade',
+      },
     ],
   },
   {

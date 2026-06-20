@@ -1,0 +1,255 @@
+<div class="page po-page">
+  <div class="page-header">
+    <h1>商品图提示词组织器</h1>
+    <span class="po-sub">为 1688 / 淘宝等平台商品详情图准备 AI 绘图 prompt</span>
+  </div>
+
+  <div class="po-body">
+    <!-- ================== 左列：槽位列表 ================== -->
+    <div class="po-col po-col-slots">
+      <div class="po-col-header">
+        <span>图片槽位 ({{ slots().length }})</span>
+        <button nz-button nzType="primary" nzSize="small" (click)="addSlot()">
+          <span nz-icon nzType="plus"></span>
+          新增槽位
+        </button>
+      </div>
+      <div class="po-slot-list">
+        @for (slot of slots(); track slot.id) {
+          <div
+            class="po-slot-card"
+            [class.po-slot-card-active]="slot.id === selectedId()"
+            (click)="selectSlot(slot.id)"
+          >
+            <div class="po-slot-card-head">
+              <nz-tag nzColor="blue" class="po-slot-index">#{{ slot.index }}</nz-tag>
+              <span class="po-slot-title" [nz-tooltip]="slot.title || '未命名'">
+                {{ slot.title || ('图 ' + slot.index) }}
+              </span>
+              <nz-tag class="po-slot-scene">{{ sceneTags[slot.scene] || slot.scene }}</nz-tag>
+            </div>
+            <div class="po-slot-prompt">{{ truncate(promptForSlot(slot), 36) }}</div>
+            <div class="po-slot-actions" (click)="$event.stopPropagation()">
+              <button nz-button nzType="text" nzSize="small" nz-tooltip="上移" (click)="moveSlot(slot.id, -1)">
+                <span nz-icon nzType="up"></span>
+              </button>
+              <button nz-button nzType="text" nzSize="small" nz-tooltip="下移" (click)="moveSlot(slot.id, 1)">
+                <span nz-icon nzType="down"></span>
+              </button>
+              <button nz-button nzType="text" nzSize="small" nz-tooltip="复制" (click)="duplicateSlot(slot.id)">
+                <span nz-icon nzType="copy"></span>
+              </button>
+              <button
+                nz-button
+                nzType="text"
+                nzSize="small"
+                nzDanger
+                nz-popconfirm
+                nzPopconfirmTitle="确认删除该槽位？"
+                (nzOnConfirm)="removeSlot(slot.id)"
+              >
+                <span nz-icon nzType="delete"></span>
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="po-empty">暂无槽位，点击上方「新增槽位」开始</div>
+        }
+      </div>
+    </div>
+
+    <!-- ================== 中列：当前槽位编辑器 ================== -->
+    <div class="po-col po-col-editor">
+      @if (selected(); as cur) {
+        <div class="po-col-header">
+          <span>
+            <nz-tag nzColor="blue">图 {{ cur.index }}</nz-tag>
+            编辑器
+          </span>
+        </div>
+
+        <div class="po-form">
+          <div class="po-form-row">
+            <label>标题</label>
+            <input
+              nz-input
+              [ngModel]="cur.title"
+              (ngModelChange)="updateField('title', $event)"
+              placeholder="例：主图 / 细节特写 / 卖点 1"
+            />
+          </div>
+          <div class="po-form-row po-form-row-2">
+            <div>
+              <label>场景</label>
+              <nz-select
+                [ngModel]="cur.scene"
+                (ngModelChange)="updateField('scene', $event)"
+                [nzOptions]="sceneOptions"
+                style="width: 100%"
+              ></nz-select>
+            </div>
+            <div>
+              <label>商品名称</label>
+              <input
+                nz-input
+                [ngModel]="cur.productName"
+                (ngModelChange)="updateField('productName', $event)"
+                placeholder="例：304 不锈钢保温杯"
+              />
+            </div>
+          </div>
+          <div class="po-form-row">
+            <label>核心卖点</label>
+            <input
+              nz-input
+              [ngModel]="cur.keyFeatures"
+              (ngModelChange)="updateField('keyFeatures', $event)"
+              placeholder="例：12 小时保温 / 一键开盖 / 防漏"
+            />
+          </div>
+          <div class="po-form-row">
+            <label>风格</label>
+            <input
+              nz-input
+              [ngModel]="cur.style"
+              (ngModelChange)="updateField('style', $event)"
+              placeholder="不填则用默认：自然光、商业摄影、高清细节"
+            />
+          </div>
+          <div class="po-form-row po-form-row-final">
+            <label>最终提示词 <span class="po-hint">（自动生成，可手动编辑后锁定）</span></label>
+            <textarea
+              nz-input
+              rows="6"
+              [ngModel]="cur.finalPrompt"
+              (ngModelChange)="onFinalPromptInput($event)"
+            ></textarea>
+            <div class="po-form-actions">
+              <button nz-button nzSize="small" (click)="copyCurrentSlot()">
+                <span nz-icon nzType="copy"></span>
+                复制本槽
+              </button>
+              <button nz-button nzSize="small" (click)="resetFinalPrompt()">
+                <span nz-icon nzType="reload"></span>
+                重置为自动生成
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 集合操作 + 合并输出 -->
+        <div class="po-section-divider"></div>
+
+        <div class="po-col-section">
+          <div class="po-section-header">
+            <span>🗂 集合操作</span>
+          </div>
+          <div class="po-collection-bar">
+            <nz-select
+              [ngModel]="currentSetId()"
+              (ngModelChange)="onPickSavedSet($event)"
+              [nzAllowClear]="true"
+              nzPlaceHolder="我的提示词集合（从后端加载）"
+              style="flex: 1; min-width: 220px"
+            >
+              @for (s of savedSets(); track s.id) {
+                <nz-option [nzValue]="s.id" [nzLabel]="s.name"></nz-option>
+              }
+            </nz-select>
+            <button nz-button nzType="primary" (click)="openSaveDialog()">
+              <span nz-icon nzType="save"></span>
+              {{ currentSetId() == null ? '保存为新集合' : '更新当前集合' }}
+            </button>
+            @if (currentSetId() != null) {
+              <button nz-button nzDanger (click)="removeCurrentSet()">
+                <span nz-icon nzType="delete"></span>
+                删除当前集合
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="po-col-section">
+          <div class="po-section-header">
+            <span>📋 全部组合（分隔：--- 图 N（标题） ---）</span>
+            <div class="po-section-actions">
+              <button nz-button nzSize="small" (click)="copyAll()">
+                <span nz-icon nzType="copy"></span>
+                复制全部
+              </button>
+              <button nz-button nzSize="small" (click)="exportTxt()">
+                <span nz-icon nzType="download"></span>
+                导出 TXT
+              </button>
+            </div>
+          </div>
+          <textarea
+            nz-input
+            rows="8"
+            readonly
+            [ngModel]="combinedOutput()"
+            class="po-combined"
+          ></textarea>
+        </div>
+      } @else {
+        <div class="po-empty po-empty-large">请先在左侧新增或选择一个槽位</div>
+      }
+    </div>
+
+    <!-- ================== 右列：模板库 ================== -->
+    <div class="po-col po-col-templates">
+      <div class="po-col-header">
+        <span>模板库</span>
+      </div>
+      <div class="po-cat-tabs">
+        @for (c of categoryOptions; track c.value) {
+          <button
+            class="po-cat-tab"
+            [class.po-cat-tab-active]="activeCategory() === c.value"
+            (click)="setCategory(c.value)"
+          >
+            {{ c.label }}
+            <span class="po-cat-count">({{ countOfCategory(c.value) }})</span>
+          </button>
+        }
+      </div>
+      <div class="po-template-list">
+        @for (t of visibleTemplates(); track t.id) {
+          <div class="po-template-card" (click)="applyTemplate(t)" nz-tooltip [nzTooltipTitle]="t.preview">
+            <div class="po-template-name">{{ t.name }}</div>
+            <div class="po-template-preview">{{ truncate(t.preview, 40) }}</div>
+            <div class="po-template-hint">点击套用 → 替换当前槽位提示词</div>
+          </div>
+        } @empty {
+          <div class="po-empty">暂无模板</div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== 保存名称弹窗 ================== -->
+  <nz-modal
+    [nzVisible]="savingNameOpen()"
+    [nzTitle]="currentSetId() == null ? '保存为新集合' : '更新集合名称'"
+    (nzOnCancel)="closeSaveDialog()"
+    [nzFooter]="null"
+    nzWidth="420px"
+  >
+    <ng-container *nzModalContent>
+      <div class="po-save-form">
+        <label>集合名称</label>
+        <input
+          nz-input
+          [ngModel]="savingName()"
+          (ngModelChange)="savingName.set($event)"
+          placeholder="例：夏季新品保温杯 / 主图套"
+          (keyup.enter)="confirmSave()"
+        />
+        <div class="po-save-actions">
+          <button nz-button (click)="closeSaveDialog()">取消</button>
+          <button nz-button nzType="primary" (click)="confirmSave()">确定</button>
+        </div>
+      </div>
+    </ng-container>
+  </nz-modal>
+</div>

@@ -29,6 +29,7 @@ type Registry struct {
 	SysOption      *SysOptionRepo
 	SysNumberRule  *SysNumberRuleRepo
 	SysPeriod      *SysPeriodRepo
+	PromptSet      *PromptSetRepo
 }
 
 // NewRegistry 构造 Registry
@@ -58,5 +59,6 @@ func NewRegistry(db *gorm.DB) *Registry {
 		SysOption:       NewSysOptionRepo(db),
 		SysNumberRule:   NewSysNumberRuleRepo(db),
 		SysPeriod:       NewSysPeriodRepo(db),
+		PromptSet:       NewPromptSetRepo(db),
 	}
 }

@@ -26,6 +26,7 @@ type Registry struct {
 	Payment  *PaymentService
 	Receipt  *ReceiptService
 	Report   *ReportService
+	PromptSet *PromptSetService
 }
 
 // NewRegistry 构造 Registry
@@ -48,5 +49,6 @@ func NewRegistry(db *gorm.DB, repos *repository.Registry, jwt *auth.Manager) *Re
 		Payment:   NewPaymentService(db, repos),
 		Receipt:   NewReceiptService(db, repos),
 		Report:    NewReportService(db, repos),
+		PromptSet: NewPromptSetService(repos.PromptSet),
 	}
 }

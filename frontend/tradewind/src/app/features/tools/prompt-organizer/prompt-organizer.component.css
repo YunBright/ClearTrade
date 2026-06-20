@@ -1,0 +1,328 @@
+.po-page {
+  background: #fff;
+  padding: 16px;
+  border-radius: 4px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.po-page .page-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.po-sub {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  margin-left: 12px;
+}
+
+.po-body {
+  display: grid;
+  grid-template-columns: 280px 1fr 340px;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 12px;
+}
+
+.po-col {
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fafafa;
+}
+
+.po-col-slots {
+  background: #fff;
+}
+
+.po-col-editor {
+  background: #fff;
+  overflow: auto;
+}
+
+.po-col-templates {
+  background: #fff;
+}
+
+.po-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+/* =============== 槽位列表 =============== */
+.po-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.po-slot-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  padding: 8px 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.po-slot-card:hover {
+  border-color: #40a9ff;
+}
+
+.po-slot-card-active {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.12);
+  background: #e6f7ff;
+}
+
+.po-slot-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.po-slot-index {
+  flex-shrink: 0;
+}
+
+.po-slot-title {
+  flex: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.po-slot-scene {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 0 6px;
+}
+
+.po-slot-prompt {
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.55);
+  line-height: 1.4;
+  max-height: 32px;
+  overflow: hidden;
+}
+
+.po-slot-actions {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+  justify-content: flex-end;
+}
+
+/* =============== 编辑器 =============== */
+.po-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.po-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.po-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+}
+
+.po-form-row label {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.po-hint {
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  font-weight: normal;
+  margin-left: 4px;
+}
+
+.po-form-row-final textarea {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.po-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* =============== 集合 / 合并输出 =============== */
+.po-section-divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 16px 0 12px;
+}
+
+.po-col-section {
+  margin-top: 12px;
+}
+
+.po-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.po-section-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.po-collection-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.po-combined {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #fafafa;
+}
+
+/* =============== 模板库 =============== */
+.po-cat-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.po-cat-tab {
+  flex: 1;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.65);
+  transition: all 0.15s;
+}
+
+.po-cat-tab:hover {
+  color: #1890ff;
+  border-color: #1890ff;
+}
+
+.po-cat-tab-active {
+  background: #1890ff;
+  color: #fff;
+  border-color: #1890ff;
+}
+
+.po-cat-count {
+  font-size: 11px;
+  margin-left: 2px;
+  opacity: 0.7;
+}
+
+.po-template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.po-template-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  padding: 8px 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.po-template-card:hover {
+  border-color: #1890ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.12);
+}
+
+.po-template-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.85);
+  margin-bottom: 2px;
+}
+
+.po-template-preview {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.55);
+  line-height: 1.4;
+  max-height: 32px;
+  overflow: hidden;
+}
+
+.po-template-hint {
+  font-size: 11px;
+  color: #1890ff;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+/* =============== 通用 =============== */
+.po-empty {
+  text-align: center;
+  color: rgba(0, 0, 0, 0.35);
+  padding: 24px 12px;
+  font-size: 13px;
+}
+
+.po-empty-large {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.po-save-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.po-save-form label {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.po-save-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}

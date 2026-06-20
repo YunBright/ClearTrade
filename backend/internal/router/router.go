@@ -139,6 +139,16 @@ func New(cfg *config.Config, h *handler.Registry, jwt *auth.Manager) *gin.Engine
 
 		// 仪表盘
 		authed.GET("/dashboard/summary", h.Report.DashboardSummary)
+
+		// 工具 — 商品图提示词组织器
+		ps := authed.Group("/tools/prompt-sets")
+		{
+			ps.GET("", h.PromptSet.List)
+			ps.GET("/:id", h.PromptSet.Get)
+			ps.POST("", h.PromptSet.Create)
+			ps.PUT("/:id", h.PromptSet.Update)
+			ps.DELETE("/:id", h.PromptSet.Delete)
+		}
 	}
 
 	return r

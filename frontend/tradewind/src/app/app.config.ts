@@ -10,6 +10,7 @@ import { provideNzI18n, zh_CN } from 'ng-zorro-antd/i18n';
 import { provideNzIcons } from 'ng-zorro-antd/icon';
 import {
   AlertOutline,
+  AppstoreAddOutline,
   AppstoreOutline,
   AuditOutline,
   BankOutline,
@@ -23,6 +24,7 @@ import {
   CheckOutline,
   CloseCircleOutline,
   CloseOutline,
+  CopyOutline,
   DashboardOutline,
   DeleteOutline,
   DollarOutline,
@@ -32,6 +34,7 @@ import {
   ExclamationOutline,
   ExportOutline,
   EyeOutline,
+  FileImageOutline,
   FileTextOutline,
   FilterOutline,
   FolderOutline,
@@ -53,6 +56,7 @@ import {
   OrderedListOutline,
   PaperClipOutline,
   PhoneOutline,
+  PictureOutline,
   PieChartOutline,
   PlusOutline,
   PrinterOutline,
@@ -97,6 +101,7 @@ registerLocaleData(zh);
 
 const icons = [
   AlertOutline,
+  AppstoreAddOutline,
   AppstoreOutline,
   AuditOutline,
   BankOutline,
@@ -110,6 +115,7 @@ const icons = [
   CheckOutline,
   CloseCircleOutline,
   CloseOutline,
+  CopyOutline,
   DashboardOutline,
   DeleteOutline,
   DollarOutline,
@@ -119,6 +125,7 @@ const icons = [
   ExclamationOutline,
   ExportOutline,
   EyeOutline,
+  FileImageOutline,
   FileTextOutline,
   FilterOutline,
   FolderOutline,
@@ -140,6 +147,7 @@ const icons = [
   OrderedListOutline,
   PaperClipOutline,
   PhoneOutline,
+  PictureOutline,
   PieChartOutline,
   PlusOutline,
   PrinterOutline,
